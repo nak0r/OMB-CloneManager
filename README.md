@@ -4,8 +4,6 @@ A Python (Tkinter) GUI replacement for `wow335_setup.bat`. It creates and
 manages the linked WoW 3.3.5 clones the batch file used to make, one folder
 per account, so multiple clients can run side by side.
 
-![OMB-CloneManager GUI](screenshots/OMB-CloneManager.png)
-
 ## Table of contents
 
 1. [Running](#running)
@@ -16,6 +14,8 @@ per account, so multiple clients can run side by side.
 6. [Building a standalone exe](#building-a-standalone-exe)
 7. [Files](#files)
 8. [Safety notes](#safety-notes)
+
+![OMB-CloneManager GUI](screenshots/OMB-CloneManager.png)
 
 ## Running
 
