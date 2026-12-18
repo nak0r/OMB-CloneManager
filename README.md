@@ -6,6 +6,17 @@ per account, so multiple clients can run side by side.
 
 ![OMB-CloneManager GUI](screenshots/OMB-CloneManager.png)
 
+## Table of contents
+
+1. [Running](#running)
+2. [The renamed-folder problem](#the-renamed-folder-problem)
+3. [What a clone contains (same layout as the batch file)](#what-a-clone-contains-same-layout-as-the-batch-file)
+4. [Managing clones](#managing-clones)
+5. [Undo](#undo)
+6. [Building a standalone exe](#building-a-standalone-exe)
+7. [Files](#files)
+8. [Safety notes](#safety-notes)
+
 ## Running
 
 ```
