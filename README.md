@@ -12,8 +12,8 @@ per account, so multiple clients can run side by side.
 python clone_manager.py
 ```
 
-or double-click `openmultiboxing_manager.bat`. Python 3.9+ on Windows is
-what it was developed against; only the standard library is used.
+Python 3.9+ on Windows is what it was developed against; only the
+standard library is used.
 
 Optionally preselect the live folder:
 
@@ -178,7 +178,6 @@ The exe needs no Python install on the machine that runs it. Notes:
 * `clone_manager.py` — the GUI and all clone/undo logic.
 * `test_clone_manager.py` — core-logic tests (no windows opened):
   `python -m unittest -v test_clone_manager`
-* `openmultiboxing_manager.bat` — optional double-click launcher.
 * `build_exe.bat` — builds the standalone `dist\OMB-CloneManager.exe`.
 
 ## Safety notes
