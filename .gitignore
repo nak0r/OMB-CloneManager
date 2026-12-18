@@ -1,0 +1,8 @@
+__pycache__/
+clone_manager_history.json
+clone_manager_settings.json
+clone_manager_backups/
+.venv-build/
+build/
+dist/
+*.spec
