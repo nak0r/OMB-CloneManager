@@ -532,11 +532,13 @@ class CloneManagerTests(unittest.TestCase):
              cm.matching_processes(procs, "OpenMultiBoxing.exe")], [11])
 
     def test_matching_processes_excludes_self(self):
-        procs = [(99, "OpenMultiBoxingCloneManager.exe"),
+        procs = [(99, "OMB-CloneManager.exe"),
+                 (98, "OpenMultiBoxingCloneManager.exe"),
                  (10, "OpenMultiBoxing-v11.7.0.exe"),
                  (95, "OpenMultiBoxing.exe")]
-        # Own exe name never counts (any manager instance); own pid is
-        # excluded even under the real OpenMultiBoxing name.
+        # Own exe names never count (any manager instance, current or
+        # pre-rename); own pid is excluded even under the real
+        # OpenMultiBoxing name.
         self.assertEqual(
             [pid for pid, _n in cm.matching_processes(procs)], [10, 95])
         self.assertEqual(
@@ -551,6 +553,7 @@ class CloneManagerTests(unittest.TestCase):
                      "OpenMultiBoxing-v2.0.0.exe",
                      "OpenMultiBoxing.exe",
                      "OpenMultiBoxingCloneManager.exe",
+                     "OMB-CloneManager.exe",
                      "NotOpenMultiBoxing.exe"):
             (folder / name).write_bytes(b"x")
         (folder / "OpenMultiBoxing-v99.0.0.exe").mkdir()  # a directory
@@ -559,6 +562,8 @@ class CloneManagerTests(unittest.TestCase):
         candidates = cm.sibling_openmultiboxing_candidates(folder)
         self.assertEqual(candidates[0].name, "OpenMultiBoxing-v11.7.0.exe")
         self.assertNotIn("OpenMultiBoxingCloneManager.exe",
+                         [p.name for p in candidates])
+        self.assertNotIn("OMB-CloneManager.exe",
                          [p.name for p in candidates])
 
     def test_sibling_openmultiboxing_ignores_own_executable(self):
@@ -589,7 +594,7 @@ class CloneManagerTests(unittest.TestCase):
         sibling_dir.mkdir()
         sibling = sibling_dir / "OpenMultiBoxing-v11.7.0.exe"
         sibling.write_bytes(b"x")
-        manager_exe = sibling_dir / "OpenMultiBoxingCloneManager.exe"
+        manager_exe = sibling_dir / "OMB-CloneManager.exe"
         manager_exe.write_bytes(b"x")
         logs = []
         resolved = cm.resolve_openmultiboxing_executable(
@@ -667,7 +672,8 @@ class CloneManagerTests(unittest.TestCase):
 
     def test_detect_openmultiboxing_also_names_custom_exe(self):
         procs = [(1, "CustomBox.exe"), (2, "OpenMultiBoxing-v11.7.0.exe"),
-                 (3, "OpenMultiBoxingCloneManager.exe"), (4, "Wow.exe")]
+                 (3, "OpenMultiBoxingCloneManager.exe"), (4, "Wow.exe"),
+                 (5, "OMB-CloneManager.exe")]
         with mock.patch.object(cm, "_enumerate_processes",
                                return_value=procs):
             self.assertEqual(
@@ -722,7 +728,7 @@ class CloneManagerTests(unittest.TestCase):
         self.assertIsNone(cm.undo_last(self.history))
 
     def test_application_dir_frozen_uses_exe_folder(self):
-        fake_exe = self.tmp / "Some Folder" / "OpenMultiBoxingCloneManager.exe"
+        fake_exe = self.tmp / "Some Folder" / "OMB-CloneManager.exe"
         with mock.patch.object(sys, "frozen", True, create=True), \
                 mock.patch.object(sys, "executable", str(fake_exe)):
             self.assertEqual(cm._application_dir(),

@@ -1,4 +1,4 @@
-"""OpenMultiBoxing Clone Manager.
+"""OMB-CloneManager.
 
 A small Tkinter GUI that replaces wow335_setup.bat.  Instead of assuming the
 live WoW folder is called "Wow", you pick any folder and clones are named
@@ -50,9 +50,12 @@ OPENMULTIBOXING_PATTERN = "OpenMultiBoxing*.exe"
 OPENMULTIBOXING_SIBLING_PATTERN = "OpenMultiBoxing-v*.exe"
 OPENMULTIBOXING_POLL_MS = 3000
 OPENMULTIBOXING_START_WAIT_SECONDS = 15
-# Our own standalone exe matches the glob above; never count it (or any
-# other manager instance) as OpenMultiBoxing itself.
-SELF_PROCESS_NAMES = {"openmultiboxingclonemanager.exe"}
+# Our own standalone exe must never count as OpenMultiBoxing itself
+# (nor any other manager instance).  The pre-rename name is kept so a
+# leftover old exe is still recognised; it is the old name that
+# actually matches the glob above.
+SELF_PROCESS_NAMES = {"omb-clonemanager.exe",
+                      "openmultiboxingclonemanager.exe"}
 
 def _application_dir():
     """Folder holding settings/history/backups.
@@ -834,9 +837,10 @@ def matching_processes(processes, pattern=OPENMULTIBOXING_PATTERN,
     """(pid, name) pairs whose exe name matches pattern (case-insensitive glob).
 
     The manager's own process (exclude_pids) and any process running
-    under this manager's own exe name are never counted - the standalone
-    exe is called OpenMultiBoxingCloneManager.exe, which the glob would
-    otherwise match, making detection permanently report "running".
+    under this manager's own exe name are never counted - pre-rename
+    standalone builds were called OpenMultiBoxingCloneManager.exe,
+    which the glob would otherwise match, making detection
+    permanently report "running".
     """
     wanted = pattern.lower()
     excluded = set(exclude_pids)
@@ -939,7 +943,7 @@ def sibling_openmultiboxing_candidates(folder=None):
 
     "Best" is the highest version in the file name (v11.7.0 beats
     v11.6.0), then the most recently modified.  The manager's own exe
-    (OpenMultiBoxingCloneManager.exe when frozen) is never a candidate.
+    (OMB-CloneManager.exe when frozen) is never a candidate.
     """
     folder = APP_DIR if folder is None else Path(folder)
     if not folder.is_dir():
@@ -1306,7 +1310,7 @@ def _launch_via_scheduled_task(exe, cwd):
         '<Task version="1.2" '
         'xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">'
         '<RegistrationInfo><Description>Temporary unelevated launch '
-        'by OpenMultiBoxing Clone Manager</Description></RegistrationInfo>'
+        'by OMB-CloneManager</Description></RegistrationInfo>'
         '<Triggers><TimeTrigger id="Trigger1">'
         '<StartBoundary>2000-01-01T12:00:00</StartBoundary>'
         '<Enabled>true</Enabled></TimeTrigger></Triggers>'
@@ -1604,7 +1608,7 @@ def is_admin():
 class CloneManagerApp(tk.Tk):
     def __init__(self, initial_source=None):
         super().__init__()
-        self.title("OpenMultiBoxing Clone Manager")
+        self.title("OMB-CloneManager")
         self.geometry("880x800")
         self.minsize(740, 700)
 

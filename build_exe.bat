@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 
-REM Build a standalone, windowed OpenMultiBoxingCloneManager.exe
+REM Build a standalone, windowed OMB-CloneManager.exe
 REM (single file, no Python install needed on the target machine).
 REM Requires: Python 3.9+ on PATH (PyInstaller is installed into a
 REM throwaway virtual environment in .venv-build).
@@ -16,9 +16,9 @@ REM --clean step otherwise fails deleting locked build files.
 where python >nul 2>nul
 if errorlevel 1 goto :no_python
 
-tasklist /FI "IMAGENAME eq OpenMultiBoxingCloneManager.exe" 2>nul | find /I "OpenMultiBoxingCloneManager.exe" >nul
+tasklist /FI "IMAGENAME eq OMB-CloneManager.exe" 2>nul | find /I "OMB-CloneManager.exe" >nul
 if errorlevel 1 goto :not_running
-echo WARNING: OpenMultiBoxingCloneManager.exe is currently running.
+echo WARNING: OMB-CloneManager.exe is currently running.
 echo Close it before using the rebuilt exe - a running exe cannot
 echo be replaced on disk.
 :not_running
@@ -36,18 +36,18 @@ REM Best effort: clear the old project build folder if it is not locked.
 if exist build rmdir /s /q build >nul 2>nul
 
 set "BUILD_TMP=%TEMP%\OMBCloneManager-build-%RANDOM%-%RANDOM%"
-echo Building OpenMultiBoxingCloneManager.exe in %BUILD_TMP% ...
+echo Building OMB-CloneManager.exe in %BUILD_TMP% ...
 "%PY%" -m PyInstaller --noconfirm --onefile --windowed ^
-    --name OpenMultiBoxingCloneManager ^
+    --name OMB-CloneManager ^
     --workpath "%BUILD_TMP%\work" --distpath "%BUILD_TMP%\dist" ^
     clone_manager.py || goto :fail
 
 if not exist dist mkdir dist
-copy /Y "%BUILD_TMP%\dist\OpenMultiBoxingCloneManager.exe" "dist\OpenMultiBoxingCloneManager.exe" >nul || goto :fail_copy
+copy /Y "%BUILD_TMP%\dist\OMB-CloneManager.exe" "dist\OMB-CloneManager.exe" >nul || goto :fail_copy
 rmdir /s /q "%BUILD_TMP%" >nul 2>nul
 
 echo.
-echo Built: %~dp0dist\OpenMultiBoxingCloneManager.exe
+echo Built: %~dp0dist\OMB-CloneManager.exe
 echo Keep the exe in a writable folder - settings, undo history and
 echo delete-backups are stored in clone_manager_* files/folder
 echo next to the exe.

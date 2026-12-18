@@ -1,4 +1,4 @@
-# OpenMultiBoxing Clone Manager
+# OMB-CloneManager
 
 A Python (Tkinter) GUI replacement for `wow335_setup.bat`. It creates and
 manages the linked WoW 3.3.5 clones the batch file used to make, one folder
@@ -101,7 +101,7 @@ the log instead of being created broken.
   e.g. when you opened OpenMultiBoxing yourself; the executable row
   then reads “Running from: …”). A running process alone also counts
   as found even if its path cannot be read. (The manager's own
-  `OpenMultiBoxingCloneManager.exe` is ignored by detection, so it
+  `OMB-CloneManager.exe` is ignored by detection, so it
   never mistakes itself for it.)
   * **Finding the executable** — an `OpenMultiBoxing-v<version>.exe` in
     the same folder as the manager (the script folder, or the built
@@ -154,7 +154,7 @@ manager before rebuilding so its exe can be replaced. It produces a
 single-file, windowed executable:
 
 ```
-dist\OpenMultiBoxingCloneManager.exe
+dist\OMB-CloneManager.exe
 ```
 
 The exe needs no Python install on the machine that runs it. Notes:
@@ -177,7 +177,7 @@ The exe needs no Python install on the machine that runs it. Notes:
 * `test_clone_manager.py` — core-logic tests (no windows opened):
   `python -m unittest -v test_clone_manager`
 * `openmultiboxing_manager.bat` — optional double-click launcher.
-* `build_exe.bat` — builds the standalone `dist\OpenMultiBoxingCloneManager.exe`.
+* `build_exe.bat` — builds the standalone `dist\OMB-CloneManager.exe`.
 
 ## Safety notes
 
